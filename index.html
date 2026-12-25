@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 7 months MOLLY</title>
+  <style>
+    :root {
+      --bg-top: #121213;
+      --bg-bot: #121213;
+      --surface: #1a1a1b;
+      --border: #3a3a3c;
+      --border-active: #565758;
+      --text: #ffffff;
+      --text-muted: #818384;
+      --lime: #538d4e;
+      --lime-dark: #3e6b3a;
+      --lime-glow: rgba(83, 141, 78, 0.45);
+      --present: #b59f3b;
+      --present-dark: #8e7c2d;
+      --absent: #3a3a3c;
+      --key-bg: #818384;
+      --key-text: #ffffff;
+      --danger: #ff5c77;
+      --font-sans: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #121213;
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10px 14px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 10px;
+      border-bottom: 1px solid #3a3a3c;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: #538d4e;
+      border: 1px solid #538d4e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .brand-title {
+      font-size: clamp(19px, 5vw, 26px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow:
+        0 2px 0 #538d4e,
+        0 0 18px rgba(106, 170, 100, 0.65);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #818384;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: #1a1a1b;
+      border: 1px solid #3a3a3c;
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: #818384;
+      background: #272729;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== TOAST & HINT BANNER ===== */
+    .toast-wrap {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      width: 92%;
+      max-width: 420px;
+    }
+
+    .toast {
+      background: #ffffff;
+      color: #121213;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 9px 16px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: toastIn 0.2s ease-out;
+    }
+
+    .toast.hint-toast {
+      background: #1a1a1b;
+      color: #ffffff;
+      border: 1px solid #538d4e;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== GAME BOARD (7x6) ===== */
+    .board-area {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+      min-height: 0;
+    }
+
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .row.shake {
+      animation: rowShake 0.36s ease;
+    }
+
+    @keyframes rowShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border: 2px solid #3a3a3c;
+      border-radius: 2px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(19px, 5.2vw, 28px);
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      transition: border-color 0.12s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .tile.filled {
+      border-color: #565758;
+      background: transparent;
+      animation: tilePop 0.12s ease-out;
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .tile.flip {
+      animation: tileFlip 0.52s ease forwards;
+    }
+
+    @keyframes tileFlip {
+      0% { transform: rotateX(0deg); }
+      48% { transform: rotateX(90deg); }
+      52% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    .tile.correct {
+      background: #538d4e;
+      border-color: #538d4e;
+      color: #ffffff;
+    }
+
+    .tile.present {
+      background: #b59f3b;
+      border-color: #b59f3b;
+      color: #ffffff;
+    }
+
+    .tile.absent {
+      background: #3a3a3c;
+      border-color: #3a3a3c;
+      color: #ffffff;
+    }
+
+    .tile.win-bounce {
+      animation: winBounce 0.55s ease;
+    }
+
+    @keyframes winBounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-14px); }
+      70% { transform: translateY(-4px); }
+    }
+
+    /* ===== ON-SCREEN KEYBOARD ===== */
+    .keyboard {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 4px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .key {
+      flex: 1;
+      height: clamp(44px, 6.8vh, 54px);
+      border: none;
+      border-radius: 4px;
+      background: #818384;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 3.6vw, 15px);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.08s ease;
+    }
+
+    .key:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .key.wide {
+      flex: 1.55;
+      font-size: clamp(11px, 3vw, 13px);
+      letter-spacing: 0.04em;
+    }
+
+    .key.correct {
+      background: #538d4e;
+      color: #ffffff;
+    }
+
+    .key.present {
+      background: #b59f3b;
+      color: #ffffff;
+    }
+
+    .key.absent {
+      background: #3a3a3c;
+      color: #ffffff;
+    }
+
+    /* ===== BIG "I LIME YOU MOST" FINALE OVERLAY ===== */
+    .finale-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(18, 18, 19, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      animation: fadeInFinale 0.4s ease-out;
+    }
+
+    .finale-overlay.visible {
+      display: flex;
+    }
+
+    @keyframes fadeInFinale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .finale-card {
+      width: 100%;
+      max-width: 460px;
+      background: #1a1a1b;
+      border: 2px solid #538d4e;
+      border-radius: 10px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+      padding: clamp(22px, 5vw, 34px) clamp(18px, 4.5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .manatee-wrap {
+      position: relative;
+      width: 148px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .manatee-glow {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(132, 232, 53, 0.45) 0%, rgba(132, 232, 53, 0) 72%);
+      filter: blur(14px);
+    }
+
+    #manateeCanvas {
+      position: relative;
+      z-index: 2;
+      width: 144px;
+      height: 108px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      animation: floatBob 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBob {
+      from { transform: translateY(3px); }
+      to { transform: translateY(-6px); }
+    }
+
+    .finale-word-pill {
+      display: inline-flex;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .mini-tile {
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      background: #538d4e;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finale-status {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .finale-headline {
+      font-size: clamp(32px, 8.5vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #538d4e;
+      margin: 4px 0;
+    }
+
+    .finale-sub {
+      font-size: 14px;
+      color: #c8e8dc;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    .finale-actions {
+      display: flex;
+      width: 100%;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 140px;
+      background: #538d4e;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 140px;
+      background: #3a3a3c;
+      color: #ffffff;
+      border: 1px solid #565758;
+      border-radius: 4px;
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #4d4d50;
+      border-color: #818384;
+    }
+
+    @media (max-height: 680px) {
+      .board { gap: 4px; max-width: 370px; }
+      .row { gap: 4px; }
+      .key { height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-title">Happy 7 months MOLLY</div>
+      </div>
+
+      <div class="header-actions">
+        <button id="hintBtn" class="icon-btn" type="button">💡 HINT</button>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound">
+          <span id="muteIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="board-area">
+      <div class="board" id="board" role="grid" aria-label="7 by 6 Wordle grid"></div>
+    </main>
+
+    <section class="keyboard" id="keyboard" aria-label="On-screen keyboard"></section>
+  </div>
+
+  <!-- BIG "I LIME YOU MOST" FINALE OVERLAY -->
+  <div class="finale-overlay" id="finaleOverlay" role="dialog" aria-modal="true" aria-labelledby="finaleHeadline">
+    <div class="finale-card">
+      <div class="manatee-wrap">
+        <div class="manatee-glow"></div>
+        <canvas id="manateeCanvas" width="36" height="27" aria-label="Cute pixel manatee with a lime"></canvas>
+      </div>
+
+      <div class="finale-word-pill" id="finaleWordPill"></div>
+      <div class="finale-status" id="finaleStatus">SOLVED IN 3 / 6 TRIES</div>
+      <h1 class="finale-headline" id="finaleHeadline">I LIME YOU MOST</h1>
+
+      <div class="finale-actions">
+        <button id="shareBtn" class="btn-primary" type="button">📋 SHARE RESULT</button>
+        <button id="playAgainBtn" class="btn-secondary" type="button">↻ PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SECRET = 'MANATEE';
+      const WORD_LEN = 7;
+      const MAX_ROWS = 6;
+
+      const HINTS = [
+        'Hint 1: A gentle, chubby aquatic mammal...',
+        'Hint 2: Often nicknamed a "sea cow"!',
+        'Hint 3: Starts with M and ends with EE (M _ N _ T E E)'
+      ];
+
+      const KEY_ROWS = [
+        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+        ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+        ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⌫']
+      ];
+
+      const state = {
+        row: 0,
+        col: 0,
+        grid: Array.from({ length: MAX_ROWS }, () => Array(WORD_LEN).fill('')),
+        evaluations: [],
+        keyStates: {}, // letter -> 'absent' | 'present' | 'correct'
+        gameOver: false,
+        isAnimating: false,
+        hintIndex: 0,
+        soundEnabled: true
+      };
+
+      /* ===== WEB AUDIO SYNTHESIZER ===== */
+      const Sound = {
+        ctx: null,
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        play(freq, dur, type = 'sine', vol = 0.07, delay = 0) {
+          if (!state.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        },
+        tap() { this.play(420, 0.045, 'triangle', 0.05); },
+        del() { this.play(260, 0.05, 'triangle', 0.045); },
+        flip(i) { this.play(320 + i * 35, 0.07, 'sine', 0.05); },
+        invalid() {
+          this.play(170, 0.1, 'sawtooth', 0.055, 0);
+          this.play(140, 0.14, 'sawtooth', 0.055, 0.08);
+        },
+        win() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+            this.play(f, 0.18, 'triangle', 0.08, i * 0.09);
+          });
+        }
+      };
+
+      /* ===== PIXEL ART MANATEE HOLDING A LIME ===== */
+      function drawManateeWithLime() {
+        const canvas = document.getElementById('manateeCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const grid = [
+          '....................................',
+          '..........gggggggggg................',
+          '.......gggllllllllllggg.............',
+          '.....ggllllllllllllllllgg...........',
+          '....gllllllllllllllllllllg....ccc...',
+          '...gllllllklllllllkllllllg...clllc..',
+          '..glllllllplllllllplllllllg..clwlc..',
+          '..gllllllllllllllllllllllllg.clllc..',
+          '.glllllllllllllllllllllllllg..ccc...',
+          '.gllllllldddddddddddlllllllg........',
+          '.glllllldllllllllllldllllllg........',
+          '..gllllllldddddddddlllllllg.........',
+          '...gggllllllllllllllllllggg.........',
+          '.....gglllddllllllllddllgg..........',
+          '......gllldllllllllldllg............',
+          '.......gggllllllllllggg.............',
+          '..........gggggggggg................',
+          '...........gllllllg.................',
+          '..........gllllllllg................',
+          '.........ggllllllllgg...............',
+          '..........gggggggggg................'
+        ];
+        const palette = {
+          g: '#4b6870',
+          l: '#8db2bc',
+          d: '#6c9099',
+          k: '#132428',
+          p: '#ff9eb5',
+          c: '#3d8f14',
+          w: '#d9ff8c'
+        };
+
+        // Draw floating pixel heart above manatee
+        const heart = [
+          '.hh.hh.',
+          'hhhhhhh',
+          '.hhhhh.',
+          '..hhh..',
+          '...h...'
+        ];
+        for (let y = 0; y < heart.length; y++) {
+          for (let x = 0; x < heart[y].length; x++) {
+            if (heart[y][x] === 'h') {
+              ctx.fillStyle = '#84e835';
+              ctx.fillRect(14 + x, y, 1, 1);
+            }
+          }
+        }
+
+        for (let y = 0; y < grid.length; y++) {
+          for (let x = 0; x < grid[y].length; x++) {
+            const ch = grid[y][x];
+            if (ch === '.') continue;
+            ctx.fillStyle = palette[ch] || '#8db2bc';
+            ctx.fillRect(x, y + 5, 1, 1);
+          }
+        }
+      }
+
+      /* ===== CONFETTI ENGINE ===== */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function launchConfetti() {
+        resizeConfetti();
+        const colors = ['#538d4e', '#b59f3b', '#ffffff', '#818384'];
+        confettiPieces = Array.from({ length: 95 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * confettiCanvas.height * 0.5,
+          w: 6 + Math.random() * 6,
+          h: 6 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.2 + Math.random() * 3.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        function step() {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          let alive = 0;
+          for (const p of confettiPieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y < confettiCanvas.height + 24) {
+              alive++;
+              confettiCtx.save();
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate(p.rot);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              confettiCtx.restore();
+            }
+          }
+          if (alive > 0) {
+            confettiAnimId = requestAnimationFrame(step);
+          } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiAnimId = null;
+          }
+        }
+        confettiAnimId = requestAnimationFrame(step);
+      }
+
+      /* ===== DOM BUILDING ===== */
+      const boardEl = document.getElementById('board');
+      const keyboardEl = document.getElementById('keyboard');
+      const toastWrap = document.getElementById('toastWrap');
+      const finaleOverlay = document.getElementById('finaleOverlay');
+      const finaleWordPill = document.getElementById('finaleWordPill');
+      const finaleStatus = document.getElementById('finaleStatus');
+
+      function buildBoard() {
+        boardEl.innerHTML = '';
+        for (let r = 0; r < MAX_ROWS; r++) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'row';
+          rowEl.id = `row-${r}`;
+          for (let c = 0; c < WORD_LEN; c++) {
+            const tile = document.createElement('div');
+            tile.className = 'tile';
+            tile.id = `tile-${r}-${c}`;
+            rowEl.appendChild(tile);
+          }
+          boardEl.appendChild(rowEl);
+        }
+      }
+
+      function buildKeyboard() {
+        keyboardEl.innerHTML = '';
+        KEY_ROWS.forEach((keys) => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'kb-row';
+          keys.forEach((k) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'key' + (k === 'ENTER' || k === '⌫' ? ' wide' : '');
+            btn.textContent = k;
+            btn.dataset.key = k;
+            btn.addEventListener('click', () => handleInput(k));
+            rowEl.appendChild(btn);
+          });
+          keyboardEl.appendChild(rowEl);
+        });
+      }
+
+      function showToast(msg, isHint = false, duration = 2200) {
+        const el = document.createElement('div');
+        el.className = 'toast' + (isHint ? ' hint-toast' : '');
+        el.textContent = msg;
+        toastWrap.innerHTML = '';
+        toastWrap.appendChild(el);
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, duration);
+      }
+
+      /* ===== WORDLE EVALUATION LOGIC (EXACT DUPLICATE HANDLING) ===== */
+      function evaluateGuess(guess, target) {
+        const result = Array(WORD_LEN).fill('absent');
+        const counts = {};
+        for (const ch of target) counts[ch] = (counts[ch] || 0) + 1;
+
+        // Pass 1: exact matches
+        for (let i = 0; i < WORD_LEN; i++) {
+          if (guess[i] === target[i]) {
+            result[i] = 'correct';
+            counts[guess[i]]--;
+          }
+        }
+        // Pass 2: present in wrong position
+        for (let i = 0; i < WORD_LEN; i++) {
+          if (result[i] === 'correct') continue;
+          const ch = guess[i];
+          if (counts[ch] > 0) {
+            result[i] = 'present';
+            counts[ch]--;
+          }
+        }
+        return result;
+      }
+
+      const PRIORITY = { absent: 1, present: 2, correct: 3 };
+      function updateKeyboardColors(guess, evalRow) {
+        for (let i = 0; i < WORD_LEN; i++) {
+          const ch = guess[i];
+          const nextState = evalRow[i];
+          const prev = state.keyStates[ch];
+          if (!prev || PRIORITY[nextState] > PRIORITY[prev]) {
+            state.keyStates[ch] = nextState;
+            const btn = keyboardEl.querySelector(`button[data-key="${ch}"]`);
+            if (btn) {
+              btn.classList.remove('absent', 'present', 'correct');
+              btn.classList.add(nextState);
+            }
+          }
+        }
+      }
+
+      /* ===== INPUT & SUBMIT ===== */
+      function handleInput(key) {
+        if (state.gameOver || state.isAnimating) return;
+
+        if (key === '⌫' || key === 'BACKSPACE') {
+          if (state.col > 0) {
+            state.col--;
+            state.grid[state.row][state.col] = '';
+            const tile = document.getElementById(`tile-${state.row}-${state.col}`);
+            tile.textContent = '';
+            tile.classList.remove('filled');
+            Sound.del();
+          }
+          return;
+        }
+
+        if (key === 'ENTER') {
+          submitRow();
+          return;
+        }
+
+        if (/^[A-Z]$/.test(key) && state.col < WORD_LEN) {
+          state.grid[state.row][state.col] = key;
+          const tile = document.getElementById(`tile-${state.row}-${state.col}`);
+          tile.textContent = key;
+          tile.classList.add('filled');
+          state.col++;
+          Sound.tap();
+        }
+      }
+
+      function submitRow() {
+        if (state.col < WORD_LEN) {
+          const rowEl = document.getElementById(`row-${state.row}`);
+          rowEl.classList.remove('shake');
+          void rowEl.offsetWidth;
+          rowEl.classList.add('shake');
+          Sound.invalid();
+          showToast('Need all 7 letters!');
+          return;
+        }
+
+        const guess = state.grid[state.row].join('');
+        const evalRow = evaluateGuess(guess, SECRET);
+        state.evaluations.push(evalRow);
+        state.isAnimating = true;
+
+        const currentRow = state.row;
+        for (let c = 0; c < WORD_LEN; c++) {
+          setTimeout(() => {
+            const tile = document.getElementById(`tile-${currentRow}-${c}`);
+            tile.classList.add('flip');
+            Sound.flip(c);
+            setTimeout(() => {
+              tile.classList.add(evalRow[c]);
+            }, 240);
+          }, c * 150);
+        }
+
+        const totalFlipMs = WORD_LEN * 150 + 380;
+        setTimeout(() => {
+          updateKeyboardColors(guess, evalRow);
+          const won = guess === SECRET;
+
+          if (won) {
+            state.gameOver = true;
+            for (let c = 0; c < WORD_LEN; c++) {
+              setTimeout(() => {
+                const tile = document.getElementById(`tile-${currentRow}-${c}`);
+                tile.classList.add('win-bounce');
+              }, c * 75);
+            }
+            Sound.win();
+            setTimeout(() => showFinale(true, currentRow + 1), 850);
+          } else if (currentRow + 1 >= MAX_ROWS) {
+            state.gameOver = true;
+            Sound.win();
+            setTimeout(() => showFinale(false, MAX_ROWS), 650);
+          } else {
+            state.row++;
+            state.col = 0;
+            state.isAnimating = false;
+          }
+        }, totalFlipMs);
+      }
+
+      /* ===== FINALE "I LIME YOU MOST" SCREEN ===== */
+      function showFinale(won, tries) {
+        drawManateeWithLime();
+
+        finaleWordPill.innerHTML = '';
+        for (const ch of SECRET) {
+          const m = document.createElement('div');
+          m.className = 'mini-tile';
+          m.textContent = ch;
+          finaleWordPill.appendChild(m);
+        }
+
+        if (won) {
+          finaleStatus.textContent = `SOLVED IN ${tries} / ${MAX_ROWS} TRIES`;
+        } else {
+          finaleStatus.textContent = `THE WORD WAS ${SECRET}`;
+        }
+
+        finaleOverlay.classList.add('visible');
+        launchConfetti();
+      }
+
+      function buildShareText() {
+        const won = state.evaluations.some((row) => row.every((s) => s === 'correct'));
+        const scoreStr = won ? `${state.evaluations.length}/${MAX_ROWS}` : `X/${MAX_ROWS}`;
+        const gridStr = state.evaluations
+          .map((row) => row.map((s) => (s === 'correct' ? '🟩' : s === 'present' ? '🟨' : '⬛')).join(''))
+          .join('\n');
+        return `Wordle ${scoreStr}\n${gridStr}\nI LIME YOU MOST 🍋`;
+      }
+
+      function copyShareText() {
+        const text = buildShareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Copied result to clipboard! 💚'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied result to clipboard! 💚');
+        } catch (e) {
+          showToast('Screenshot to share! 💚');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function resetGame() {
+        state.row = 0;
+        state.col = 0;
+        state.grid = Array.from({ length: MAX_ROWS }, () => Array(WORD_LEN).fill(''));
+        state.evaluations = [];
+        state.keyStates = {};
+        state.gameOver = false;
+        state.isAnimating = false;
+        state.hintIndex = 0;
+
+        finaleOverlay.classList.remove('visible');
+        buildBoard();
+        buildKeyboard();
+        Sound.tap();
+      }
+
+      /* ===== LISTENERS ===== */
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toUpperCase();
+        if (k === 'ENTER' || k === 'BACKSPACE' || /^[A-Z]$/.test(k)) {
+          e.preventDefault();
+          handleInput(k);
+        }
+      });
+
+      document.getElementById('hintBtn').addEventListener('click', () => {
+        const hint = HINTS[Math.min(state.hintIndex, HINTS.length - 1)];
+        state.hintIndex++;
+        Sound.tap();
+        showToast(hint, true, 3600);
+      });
+
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('muteIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        if (state.soundEnabled) Sound.tap();
+      });
+
+      document.getElementById('shareBtn').addEventListener('click', copyShareText);
+      document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+      window.addEventListener('resize', resizeConfetti);
+
+      window.onload = () => {
+        resizeConfetti();
+        buildBoard();
+        buildKeyboard();
+      };
+    })();
+  </script>
+</body>
+</html>
