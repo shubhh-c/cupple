@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy 7 months MOLLY</title>
+  <title>Cupple</title>
   <style>
     :root {
       --bg-top: #121213;
@@ -79,19 +79,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 4px;
-      background: #538d4e;
-      border: 1px solid #538d4e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
+    #lilyLogo {
+      width: 56px;
+      height: 32px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -103,14 +99,6 @@
       text-shadow:
         0 2px 0 #538d4e,
         0 0 18px rgba(106, 170, 100, 0.65);
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #818384;
-      margin-top: 2px;
     }
 
     .header-actions {
@@ -145,10 +133,80 @@
       transform: scale(0.96);
     }
 
+    /* ===== MODE SWITCHER (DAILY / UNLIMITED) ===== */
+    .mode-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 2px 2px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: #1a1a1b;
+      border: 1px solid #3a3a3c;
+      border-radius: 4px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: #818384;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: #538d4e;
+      color: #ffffff;
+    }
+
+    .mode-tab:hover:not(.active) {
+      color: #ffffff;
+    }
+
+    .mode-status {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #818384;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-action-btn {
+      background: #1a1a1b;
+      border: 1px solid #3a3a3c;
+      color: #d7dadc;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .mini-action-btn:hover {
+      border-color: #538d4e;
+      color: #ffffff;
+    }
+
     /* ===== TOAST & HINT BANNER ===== */
     .toast-wrap {
       position: fixed;
-      top: 66px;
+      top: 98px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
@@ -185,14 +243,14 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ===== GAME BOARD (7x6) ===== */
+    /* ===== GAME BOARD ===== */
     .board-area {
       flex: 1;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 0;
+      padding: 6px 0;
       min-height: 0;
     }
 
@@ -206,7 +264,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(var(--word-len, 7), 1fr);
       gap: 6px;
     }
 
@@ -307,7 +365,7 @@
 
     .key {
       flex: 1;
-      height: clamp(44px, 6.8vh, 54px);
+      height: clamp(44px, 6.6vh, 54px);
       border: none;
       border-radius: 4px;
       background: #818384;
@@ -372,6 +430,7 @@
     }
 
     .finale-card {
+      position: relative;
       width: 100%;
       max-width: 460px;
       background: #1a1a1b;
@@ -386,28 +445,51 @@
       gap: 14px;
     }
 
-    .manatee-wrap {
-      position: relative;
-      width: 148px;
-      height: 112px;
+    .finale-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: 1px solid #3a3a3c;
+      color: #818384;
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .manatee-glow {
+    .finale-close:hover {
+      color: #ffffff;
+      border-color: #818384;
+    }
+
+    .art-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-glow {
       position: absolute;
-      inset: 4px;
+      inset: 6px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(132, 232, 53, 0.45) 0%, rgba(132, 232, 53, 0) 72%);
+      background: radial-gradient(circle, rgba(83, 141, 78, 0.42) 0%, rgba(83, 141, 78, 0) 72%);
       filter: blur(14px);
     }
 
-    #manateeCanvas {
+    #wordArtCanvas {
       position: relative;
       z-index: 2;
-      width: 144px;
-      height: 108px;
+      width: 112px;
+      height: 112px;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       animation: floatBob 2.4s ease-in-out infinite alternate;
@@ -420,17 +502,19 @@
 
     .finale-word-pill {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 5px;
       margin-bottom: 2px;
     }
 
     .mini-tile {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 2px;
       background: #538d4e;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -446,7 +530,7 @@
     }
 
     .finale-headline {
-      font-size: clamp(32px, 8.5vw, 52px);
+      font-size: clamp(30px, 8vw, 48px);
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: 0.04em;
@@ -455,18 +539,35 @@
       margin: 4px 0;
     }
 
-    .finale-sub {
-      font-size: 14px;
-      color: #c8e8dc;
-      line-height: 1.45;
-      max-width: 340px;
+    .finale-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .meta-chip {
+      background: #121213;
+      border: 1px solid #3a3a3c;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #d7dadc;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
     }
 
     .finale-actions {
       display: flex;
       width: 100%;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
 
@@ -530,19 +631,29 @@
   <div class="app-shell">
     <header>
       <div class="brand">
-        <div class="brand-title">Happy 7 months MOLLY</div>
+        <canvas id="lilyLogo" width="28" height="16" aria-label="Pixelated lily and orchid logo"></canvas>
+        <div class="brand-title">Cupple</div>
       </div>
 
       <div class="header-actions">
         <button id="hintBtn" class="icon-btn" type="button">💡 HINT</button>
-        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound">
-          <span id="muteIcon">🔊</span>
-        </button>
       </div>
     </header>
 
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist" aria-label="Game mode">
+        <button id="tabDaily" class="mode-tab active" type="button" role="tab" aria-selected="true">DAILY</button>
+        <button id="tabUnlimited" class="mode-tab" type="button" role="tab" aria-selected="false">UNLIMITED</button>
+      </div>
+
+      <div class="mode-status" id="modeStatus">
+        <span id="modeStatusText">DAY #1</span>
+        <button id="modeQuickBtn" class="mini-action-btn" type="button" style="display: none;">RESULT</button>
+      </div>
+    </div>
+
     <main class="board-area">
-      <div class="board" id="board" role="grid" aria-label="7 by 6 Wordle grid"></div>
+      <div class="board" id="board" role="grid" aria-label="Cupple grid"></div>
     </main>
 
     <section class="keyboard" id="keyboard" aria-label="On-screen keyboard"></section>
@@ -551,18 +662,23 @@
   <!-- BIG "I LIME YOU MOST" FINALE OVERLAY -->
   <div class="finale-overlay" id="finaleOverlay" role="dialog" aria-modal="true" aria-labelledby="finaleHeadline">
     <div class="finale-card">
-      <div class="manatee-wrap">
-        <div class="manatee-glow"></div>
-        <canvas id="manateeCanvas" width="36" height="27" aria-label="Cute pixel manatee with a lime"></canvas>
+      <button id="finaleCloseBtn" class="finale-close" type="button" aria-label="Close">✕</button>
+
+      <div class="art-wrap">
+        <div class="art-glow"></div>
+        <canvas id="wordArtCanvas" width="16" height="16" aria-label="Pixel art for today's word"></canvas>
       </div>
 
       <div class="finale-word-pill" id="finaleWordPill"></div>
-      <div class="finale-status" id="finaleStatus">SOLVED IN 3 / 6 TRIES</div>
+      <div class="finale-status" id="finaleStatus">DAY #1 · SOLVED IN 3 / 6 TRIES</div>
       <h1 class="finale-headline" id="finaleHeadline">I LIME YOU MOST</h1>
 
-      <div class="finale-actions">
-        <button id="shareBtn" class="btn-primary" type="button">📋 SHARE RESULT</button>
-        <button id="playAgainBtn" class="btn-secondary" type="button">↻ PLAY AGAIN</button>
+      <div class="finale-meta-row" id="finaleMetaRow">
+        <div class="meta-chip" id="countdownChip">NEXT WORD: <strong id="countdownVal">--:--:--</strong></div>
+      </div>
+
+      <div class="finale-actions" id="finaleActions">
+        <button id="nextUnlimitedBtn" class="btn-primary" type="button">↻ NEXT WORD</button>
       </div>
     </div>
   </div>
@@ -571,15 +687,42 @@
     (function () {
       'use strict';
 
-      const SECRET = 'MANATEE';
-      const WORD_LEN = 7;
-      const MAX_ROWS = 6;
-
-      const HINTS = [
-        'Hint 1: A gentle, chubby aquatic mammal...',
-        'Hint 2: Often nicknamed a "sea cow"!',
-        'Hint 3: Starts with M and ends with EE (M _ N _ T E E)'
+      // Randomized daily queue of all 25 custom words (updates once a day at local midnight).
+      // Starts Day #1 on Dec 27, 2026. Add or edit words of ANY length here!
+      const DAILY_WORDS = [
+        { word: 'TIRAMISU', hints: ['Italian and indulgent.', 'Layers of coffee and cream.'] },
+        { word: 'SNOOPY', hints: ['A classic comic character.', 'Naps on top of a red roof.'] },
+        { word: 'LIME', hints: ['Zesty and bright.', 'Small, round, and green.'] },
+        { word: 'SAFDARJUNG', hints: ['A familiar Delhi spot.', 'Historic tomb and neighborhood.'] },
+        { word: 'PENGUIN', hints: ['Lives somewhere chilly.', 'Always dressed pretty formally.'] },
+        { word: 'PEONY', hints: ['Fluffy, layered petals.', 'A favorite in spring bouquets.'] },
+        { word: 'JALEBI', hints: ['Sweet, sticky, and orange.', 'Twisted in spirals.'] },
+        { word: 'HUMPBACK', hints: ['Massive ocean traveler.', 'Known for underwater songs.'] },
+        { word: 'ROOFTOP', hints: ['Way up high.', 'Good view of the skyline.'] },
+        { word: 'DODA', hints: ['A classic North Indian mithai.', 'Rich, nutty, and grainy.'] },
+        { word: 'DAISY', hints: ['Simple and sunny.', 'White petals around a bright center.'] },
+        { word: 'KINDERJOY', hints: ['Comes in two halves.', 'Sweet treat plus a tiny surprise.'] },
+        { word: 'SEAL', hints: ['Hangs out by the coast.', 'Loves lounging on rocks.'] },
+        { word: 'CUDDLES', hints: ['Cozy and close.', 'Great for movie nights.'] },
+        { word: 'MUSEUM', hints: ['Quiet halls and exhibits.', 'Made for slow wandering.'] },
+        { word: 'BROWNIE', hints: ['Found in a bakery.', 'Rich, dark, and square.'] },
+        { word: 'LILY', hints: ['Blooms in a bouquet.', 'Also sitting in the top corner.'] },
+        { word: 'CHIFFON', hints: ['Light, airy, and soft.', 'Can describe fabric or cake.'] },
+        { word: 'DOLPHIN', hints: ['Calls the ocean home.', 'Known for being clever and vocal.'] },
+        { word: 'CARAMEL', hints: ['Warm and golden-brown.', 'Melted sugar turned silky.'] },
+        { word: 'LOTUS', hints: ['Grows right on the water.', 'Rises out of a pond.'] },
+        { word: 'CUPCAKE', hints: ['Shows up at celebrations.', 'Small, frosted, and portable.'] },
+        { word: 'ANXIETY', hints: ['A racing mind.', 'Overthinking late at night.'] },
+        { word: 'COOKIES', hints: ['Best warm from the oven.', 'Usually comes in a batch.'] },
+        { word: 'OCEAN', hints: ['Deep, vast, and endless.', 'Full of waves and tides.'] },
+        { word: 'DESSERT', hints: ['Usually comes last.', 'A sweet finale.'] }
       ];
+
+      const START_YEAR = 2026;
+      const START_MONTH = 11; // December (0-indexed)
+      const START_DAY = 27;
+      const MAX_ROWS = 6;
+      const STORAGE_KEY = 'molrdle_daily_v2';
 
       const KEY_ROWS = [
         ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
@@ -587,17 +730,104 @@
         ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⌫']
       ];
 
+      function cleanWord(raw) {
+        return String(raw || '').toUpperCase().replace(/[^A-Z]/g, '') || 'LIME';
+      }
+
+      function getLocalDateKey(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getDailyInfo() {
+        const now = new Date();
+        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const startUtc = Date.UTC(START_YEAR, START_MONTH, START_DAY);
+        const diffDays = Math.floor((todayUtc - startUtc) / 86400000);
+        const dayNumber = Math.max(1, diffDays + 1);
+        const idx = ((diffDays % DAILY_WORDS.length) + DAILY_WORDS.length) % DAILY_WORDS.length;
+        return {
+          dateKey: getLocalDateKey(now),
+          dayNumber,
+          index: idx,
+          entry: DAILY_WORDS[idx]
+        };
+      }
+
+      function buildHintsFor(entry) {
+        const w = cleanWord(entry.word);
+        const vowels = (w.match(/[AEIOU]/g) || []).length;
+        const h1 = (entry.hints && entry.hints[0]) ? entry.hints[0] : `A ${w.length}-letter word.`;
+        const h2 = (entry.hints && entry.hints[1]) ? entry.hints[1] : `Contains ${vowels} vowel${vowels === 1 ? '' : 's'}.`;
+        return [
+          `Hint 1: ${h1}`,
+          `Hint 2: ${h2}`,
+          `Hint 3: Starts with "${w[0]}" (${vowels} vowel${vowels === 1 ? '' : 's'})`
+        ];
+      }
+
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveStorage(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function makeEmptyBoard(len) {
+        return {
+          row: 0,
+          col: 0,
+          grid: Array.from({ length: MAX_ROWS }, () => Array(len).fill('')),
+          evaluations: [],
+          keyStates: {},
+          gameOver: false,
+          won: false,
+          hintIndex: 0
+        };
+      }
+
+      const dailyInfo = getDailyInfo();
+      const firstUnlimitedEntry = DAILY_WORDS[Math.floor(Math.random() * DAILY_WORDS.length)];
+      const firstUnlimitedWord = cleanWord(firstUnlimitedEntry.word);
+
       const state = {
-        row: 0,
-        col: 0,
-        grid: Array.from({ length: MAX_ROWS }, () => Array(WORD_LEN).fill('')),
-        evaluations: [],
-        keyStates: {}, // letter -> 'absent' | 'present' | 'correct'
-        gameOver: false,
+        mode: 'daily', // 'daily' | 'unlimited'
+        dateKey: dailyInfo.dateKey,
+        dayNumber: dailyInfo.dayNumber,
         isAnimating: false,
-        hintIndex: 0,
-        soundEnabled: true
+        soundEnabled: true,
+        streak: 0,
+        unlimitedSolved: 0,
+        countdownTimer: null,
+        boards: {
+          daily: {
+            secret: cleanWord(dailyInfo.entry.word),
+            hints: buildHintsFor(dailyInfo.entry),
+            ...makeEmptyBoard(cleanWord(dailyInfo.entry.word).length)
+          },
+          unlimited: {
+            secret: firstUnlimitedWord,
+            hints: buildHintsFor(firstUnlimitedEntry),
+            ...makeEmptyBoard(firstUnlimitedWord.length)
+          }
+        }
       };
+
+      function activeBoard() {
+        return state.boards[state.mode];
+      }
 
       /* ===== WEB AUDIO SYNTHESIZER ===== */
       const Sound = {
@@ -641,71 +871,611 @@
         }
       };
 
-      /* ===== PIXEL ART MANATEE HOLDING A LIME ===== */
-      function drawManateeWithLime() {
-        const canvas = document.getElementById('manateeCanvas');
+      /* ===== PIXEL ART SPRITE LIBRARY (CUSTOM 16x16 FOR EVERY WORD!) ===== */
+      function renderPixelSprite(canvas, grid, palette) {
+        if (!canvas) return;
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const grid = [
-          '....................................',
-          '..........gggggggggg................',
-          '.......gggllllllllllggg.............',
-          '.....ggllllllllllllllllgg...........',
-          '....gllllllllllllllllllllg....ccc...',
-          '...gllllllklllllllkllllllg...clllc..',
-          '..glllllllplllllllplllllllg..clwlc..',
-          '..gllllllllllllllllllllllllg.clllc..',
-          '.glllllllllllllllllllllllllg..ccc...',
-          '.gllllllldddddddddddlllllllg........',
-          '.glllllldllllllllllldllllllg........',
-          '..gllllllldddddddddlllllllg.........',
-          '...gggllllllllllllllllllggg.........',
-          '.....gglllddllllllllddllgg..........',
-          '......gllldllllllllldllg............',
-          '.......gggllllllllllggg.............',
-          '..........gggggggggg................',
-          '...........gllllllg.................',
-          '..........gllllllllg................',
-          '.........ggllllllllgg...............',
-          '..........gggggggggg................'
-        ];
-        const palette = {
-          g: '#4b6870',
-          l: '#8db2bc',
-          d: '#6c9099',
-          k: '#132428',
-          p: '#ff9eb5',
-          c: '#3d8f14',
-          w: '#d9ff8c'
-        };
-
-        // Draw floating pixel heart above manatee
-        const heart = [
-          '.hh.hh.',
-          'hhhhhhh',
-          '.hhhhh.',
-          '..hhh..',
-          '...h...'
-        ];
-        for (let y = 0; y < heart.length; y++) {
-          for (let x = 0; x < heart[y].length; x++) {
-            if (heart[y][x] === 'h') {
-              ctx.fillStyle = '#84e835';
-              ctx.fillRect(14 + x, y, 1, 1);
-            }
-          }
-        }
-
         for (let y = 0; y < grid.length; y++) {
           for (let x = 0; x < grid[y].length; x++) {
             const ch = grid[y][x];
-            if (ch === '.') continue;
-            ctx.fillStyle = palette[ch] || '#8db2bc';
-            ctx.fillRect(x, y + 5, 1, 1);
+            if (ch === '.' || ch === ' ') continue;
+            const col = palette[ch];
+            if (!col) continue;
+            ctx.fillStyle = col;
+            ctx.fillRect(x, y, 1, 1);
           }
         }
+      }
+
+      const LILY_SPRITE = {
+        grid: [
+          '......ww........',
+          '.....wwww.......',
+          '..ww.wppw.ww....',
+          '.wwwwppyywwww...',
+          '.wppppyoypppw...',
+          '..wwppyyppww....',
+          '....wppppw......',
+          '...wwpggpww.....',
+          '..www.gg.www....',
+          '......gg..l.....',
+          '...l..gg.ll.....',
+          '...ll.ggll......',
+          '....llggl.......',
+          '.....ggg........',
+          '......g.........',
+          '......g.........'
+        ],
+        palette: { w: '#ffffff', p: '#ffd6e7', y: '#ffe066', o: '#f59f00', g: '#538d4e', l: '#74b86d' }
+      };
+
+      const LOGO_LILY_ORCHID = {
+        grid: [
+          '.....ww...........uu........',
+          '....wwww.........ubbu.......',
+          '.ww.wppw.ww....uubbbbuu.....',
+          'wwwwppyywwww..uccbuubccu....',
+          'wppppyoypppw..uccuyyuccu....',
+          '.wwppyyppww...uubuyyubuu....',
+          '...wppppw......uuubbuuu.....',
+          '..wwpggpww......uubbgu......',
+          '.www.gg.www.....ub.g.bu.....',
+          '.....gg..l........gg..l.....',
+          '..l..gg.ll....l...gg.ll.....',
+          '..ll..ggl.....ll.gg.ll......',
+          '...ll..gg....ll.gg..l.......',
+          '....ll..gg..ll.gg...........',
+          '........ggggggg.............',
+          '..........ggg...............'
+        ],
+        palette: {
+          w: '#ffffff',
+          p: '#ffd6e7',
+          y: '#ffe066',
+          o: '#f59f00',
+          u: '#6b38fb',
+          b: '#4f7cff',
+          c: '#38c8ff',
+          g: '#538d4e',
+          l: '#74b86d'
+        }
+      };
+
+      const WORD_SPRITES = {
+        LILY: LILY_SPRITE,
+        LIME: {
+          grid: [
+            '................',
+            '......gggg......',
+            '....ggllllgg....',
+            '...glwwllwwlg...',
+            '..glwllllllwlg..',
+            '..glllwwwwlllg..',
+            '.gllwllwwllwllg.',
+            '.gllwllwwllwllg.',
+            '.gllwllwwllwllg.',
+            '..glllwwwwlllg..',
+            '..glwllllllwlg..',
+            '...glwwllwwlg...',
+            '....ggllllgg....',
+            '......gggg......',
+            '................',
+            '................'
+          ],
+          palette: { g: '#3b8c2a', l: '#8be04e', w: '#eaffcc' }
+        },
+        PENGUIN: {
+          grid: [
+            '.....kkkkkk.....',
+            '....kkkkkkkk....',
+            '...kkkwkkwkkk...',
+            '...kkkkookkkk...',
+            '...kkkwwwwkkk...',
+            '..kkkkwwwwkkkk..',
+            '..kkkwwwwwwkkk..',
+            '.kkkkwwwwwwkkkk.',
+            '.kk.kwwwwwwk.kk.',
+            '.k..kwwwwwwk..k.',
+            '....kwwwwwwk....',
+            '....kkwwwwkk....',
+            '.....kkkkkk.....',
+            '....ooo..ooo....',
+            '...oooo..oooo...',
+            '................'
+          ],
+          palette: { k: '#1c2430', w: '#f5f8fc', o: '#ff9933' }
+        },
+        DOLPHIN: {
+          grid: [
+            '................',
+            '.......bb.......',
+            '......bbbb......',
+            '.....bbbbbb.....',
+            '...bbbbbbbbb....',
+            '..bbkbbbbbbbb...',
+            '.bbbbbbbbbbbbb..',
+            'bbbbbbbbbbbbbll.',
+            '..llllbbbbbb..ll',
+            '.....llbbbb...l.',
+            '......lbbb......',
+            '........bb......',
+            '.......b..b.....',
+            '......b....b....',
+            '................',
+            '................'
+          ],
+          palette: { b: '#45a8e6', l: '#a6dcf7', k: '#0c1c29' }
+        },
+        BROWNIE: {
+          grid: [
+            '................',
+            '................',
+            '...dddddddddd...',
+            '..dbbbbbbbbbbd..',
+            '..dbccbbbbccbd..',
+            '..dbbbbbbbbbbd..',
+            '..dbbbccbbbbbd..',
+            '..dbbbbbccbbbd..',
+            '..dddddddddddd..',
+            '..dkkkkkkkkkkd..',
+            '..dkkcckkkcckd..',
+            '..dkkkkkkkkkkd..',
+            '...dddddddddd...',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { d: '#3d2214', b: '#633720', c: '#8c5335', k: '#29150b' }
+        },
+        DESSERT: {
+          grid: [
+            '.......rr.......',
+            '......rrrr......',
+            '.....wwwwww.....',
+            '...wwwwwwwwww...',
+            '..wppppppppppw..',
+            '..wppppppppppw..',
+            '..wyyyyyyyyyyw..',
+            '..wrrrrrrrrrrw..',
+            '..wyyyyyyyyyyw..',
+            '..wppppppppppw..',
+            '..wyyyyyyyyyyw..',
+            '..wwwwwwwwwwww..',
+            '.gggggggggggggg.',
+            '..gggggggggggg..',
+            '................',
+            '................'
+          ],
+          palette: { r: '#ff3b5c', w: '#ffffff', p: '#ffadc4', y: '#ffe08a', g: '#c8d2d9' }
+        },
+        COOKIES: {
+          grid: [
+            '................',
+            '.....bbbbbb.....',
+            '...bbttttttbb...',
+            '..bttccttttctb..',
+            '..btcttttttttb..',
+            '.bttttttccttttb.',
+            '.bttctttttctttb.',
+            '.bttttttttttttb.',
+            '.bttttcttttcttb.',
+            '..bttccttttttb..',
+            '..bttttttccttb..',
+            '...bbttttttbb...',
+            '.....bbbbbb.....',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { b: '#a86b32', t: '#d99a5b', c: '#3d2214' }
+        },
+        CUPCAKE: {
+          grid: [
+            '.......rr.......',
+            '......rrrr......',
+            '.....pppppp.....',
+            '...pppyppgppp...',
+            '..pppppprppppp..',
+            '..ppgppppppppp..',
+            '..ppppppppppyp..',
+            '...wwwwwwwwww...',
+            '...wbbwbbwbbw...',
+            '....wbbwbbww....',
+            '....wbbwbbww....',
+            '....wbbwbbww....',
+            '.....wwwwww.....',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { r: '#ff3b5c', p: '#ff9ec2', y: '#ffe066', g: '#74d680', w: '#f0d7b4', b: '#c98e5b' }
+        },
+        CUDDLES: {
+          grid: [
+            '................',
+            '..pp.pp.........',
+            '.ppppppp........',
+            '.ppppppp..rr.rr.',
+            '..ppppp..rrrrrrr',
+            '...ppp...rrrrrrr',
+            '....p.....rrrrr.',
+            '...........rrr..',
+            '.....pp.pp..r...',
+            '....ppppppp.....',
+            '....ppppppp.....',
+            '.....ppppp......',
+            '......ppp.......',
+            '.......p........',
+            '................',
+            '................'
+          ],
+          palette: { p: '#ff8cb3', r: '#ff4b72' }
+        },
+        ROOFTOP: {
+          grid: [
+            '..y......y....y.',
+            '......y.........',
+            '............y...',
+            '.....bbb........',
+            '.....byb...bbb..',
+            '..bb.bbb...byb..',
+            '..bb.byb.bbbbb..',
+            '.bbb.bbb.bybyb..',
+            '.byb.bbb.bbbbb..',
+            '.bbb.byb.bybyb..',
+            '.byb.bbb.bbbbb..',
+            '.bbbbbbbbbbbbb..',
+            '.bbbbbbbbbbbbb..',
+            'dddddddddddddddd',
+            'dddddddddddddddd',
+            '................'
+          ],
+          palette: { y: '#ffe066', b: '#3c5068', d: '#1f2b38' }
+        },
+        JALEBI: {
+          grid: [
+            '................',
+            '....oooooooo....',
+            '..ooyyyyyyyyoo..',
+            '..oyoooooooooy..',
+            '.oyooyyyyyyooyo.',
+            '.oyoyoooooyyoyo.',
+            '.oyoyoyyyooyoyo.',
+            '.oyoyoyoyyoyoyo.',
+            '.oyoyoyyyooyoyo.',
+            '.oyoyooooooyoyo.',
+            '.oyooyyyyyyooyo.',
+            '..oyoooooooooy..',
+            '..ooyyyyyyyyoo..',
+            '....oooooooo....',
+            '................',
+            '................'
+          ],
+          palette: { o: '#ff6f1c', y: '#ffb833' }
+        },
+        DODA: {
+          grid: [
+            '................',
+            '................',
+            '...bbbbbbbbbb...',
+            '..bddddddddddbb.',
+            '..bdgddndddgdb..',
+            '..bddddddddddbb.',
+            '..bddndddgdddb..',
+            '..bddddddddddbb.',
+            '..bdgddddndddb..',
+            '..bbbbbbbbbbbb..',
+            '..bkkkkkkkkkkb..',
+            '..bkkkkkkkkkkb..',
+            '...bbbbbbbbbb...',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { b: '#5c2e14', d: '#8a4822', n: '#e8c48b', g: '#74c45c', k: '#3d1c0a' }
+        },
+        DAISY: {
+          grid: [
+            '......ww........',
+            '.....wwww.......',
+            '..ww..ww..ww....',
+            '.wwww.ww.wwww...',
+            '..wwyyyyyyww....',
+            '...yyyyyyyy.....',
+            '..wwyyyyyyww....',
+            '.wwww.ww.wwww...',
+            '..ww..ww..ww....',
+            '.....wwww.......',
+            '......gg........',
+            '....l.gg.l......',
+            '.....lggl.......',
+            '......gg........',
+            '......gg........',
+            '................'
+          ],
+          palette: { w: '#ffffff', y: '#ffd43b', g: '#538d4e', l: '#74b86d' }
+        },
+        LOTUS: {
+          grid: [
+            '.......pp.......',
+            '......pppp......',
+            '....p.pllp.p....',
+            '...pppllllppp...',
+            '..pppllllllppp..',
+            '.ppppllllllpppp.',
+            '..pppppppppppp..',
+            '...pppppppppp...',
+            '..gggggggggggg..',
+            '.gggggggggggggg.',
+            '..gggggggggggg..',
+            '....bbbbbbbb....',
+            '..bb........bb..',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { p: '#ff70a6', l: '#ffc2d9', g: '#40914c', b: '#45a8e6' }
+        },
+        PEONY: {
+          grid: [
+            '.....pppppp.....',
+            '...pplllllppp...',
+            '..pplwwllwwlpp..',
+            '.ppllppppppplpp.',
+            '.plpppllllppplp.',
+            '.plpplwwwwlpplp.',
+            '.plpplwyywlpplp.',
+            '.plpppllllppplp.',
+            '.ppllppppppplpp.',
+            '..ppplllllpppp..',
+            '...pppppppppp...',
+            '......gggg......',
+            '....ll.gg.ll....',
+            '.....lggggl.....',
+            '.......gg.......',
+            '................'
+          ],
+          palette: { p: '#e85d8a', l: '#ff9ec2', w: '#ffe0ec', y: '#ffe066', g: '#4c8f47' }
+        },
+        TIRAMISU: {
+          grid: [
+            '................',
+            '..cccccccccccc..',
+            '..cccccccccccc..',
+            '..wwwwwwwwwwww..',
+            '..wwwwwwwwwwww..',
+            '..dddddddddddd..',
+            '..wwwwwwwwwwww..',
+            '..wwwwwwwwwwww..',
+            '..dddddddddddd..',
+            '..bbbbbbbbbbbb..',
+            '..bbbbbbbbbbbb..',
+            '.gggggggggggggg.',
+            '..gggggggggggg..',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { c: '#5c3317', w: '#fff5e1', d: '#3d1f0d', b: '#a66b38', g: '#cfd8dc' }
+        },
+        CHIFFON: {
+          grid: [
+            '................',
+            '.....pppppp.....',
+            '...pplllllppp...',
+            '..pllllllllllp..',
+            '..plllwwwwlllp..',
+            '...pplllllppp...',
+            '....ppplpppp....',
+            '...pppllllppp...',
+            '..ppllllllllpp..',
+            '..plllwwwwlllp..',
+            '..pllllllllllp..',
+            '...pplllllppp...',
+            '.....pppppp.....',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { p: '#b892ff', l: '#dec9ff', w: '#ffffff' }
+        },
+        KINDERJOY: {
+          grid: [
+            '.....wwwwww.....',
+            '...wwwwwwwwww...',
+            '..wwwwwwwwwwww..',
+            '..wwwwwyywwwww..',
+            '..wwwwyyyywwww..',
+            '.wwwwyyyyyywwww.',
+            '.wwwwwwwwwwwwww.',
+            '.rrrrrrrrrrrrrr.',
+            '.rrwwwwwwwwwwrr.',
+            '.rrrrrrrrrrrrrr.',
+            '..rrrrrrrrrrrr..',
+            '..rrrrrrrrrrrr..',
+            '...rrrrrrrrrr...',
+            '.....rrrrrr.....',
+            '................',
+            '................'
+          ],
+          palette: { w: '#ffffff', r: '#e62e3d', y: '#ffbe3b' }
+        },
+        CARAMEL: {
+          grid: [
+            '................',
+            '....gggggggg....',
+            '..ggyyyyyyyygg..',
+            '..gywwyyyyyygg..',
+            '..gywyyyyyyygg..',
+            '..gyyyyyyyyygg..',
+            '..ggyyyyyyyygg..',
+            '...gggyyyyggg...',
+            '....gggyyggg....',
+            '....gg.yy.gg....',
+            '.......yy.......',
+            '.......gg.......',
+            '.......yy.......',
+            '.......gg.......',
+            '................',
+            '................'
+          ],
+          palette: { g: '#b86814', y: '#eb9d34', w: '#ffe0a3' }
+        },
+        ANXIETY: {
+          grid: [
+            '................',
+            '.....cccccc.....',
+            '...ccggggggcc...',
+            '..cggggggggggc..',
+            '.cggggggggggggc.',
+            '.cggggggggggggc.',
+            '..cccccccccccc..',
+            '.......yy.......',
+            '......yyy.......',
+            '.....yyyyy......',
+            '.......yyy......',
+            '......yyy.......',
+            '.....yy.........',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { c: '#56697a', g: '#8ea4b8', y: '#ffd43b' }
+        },
+        HUMPBACK: {
+          grid: [
+            '....c....c......',
+            '...c.c..c.c.....',
+            '......cc........',
+            '......cc........',
+            '....bbbbbbb.....',
+            '..bbbbbbbbbbb...',
+            '.bbwbbbbbbbbbb..',
+            '.bbbbbbbbbbbbbb.',
+            '.bbbbbbbbbbbbbbb',
+            '..llllllllbbbbb.',
+            '....llllllbbb...',
+            '.........bb.....',
+            '........b..b....',
+            '.......b....b...',
+            '................',
+            '................'
+          ],
+          palette: { c: '#74d4ff', b: '#254e7a', l: '#9fc5e8', w: '#ffffff' }
+        },
+        SEAL: {
+          grid: [
+            '................',
+            '.....ggggg......',
+            '....ggggggg.....',
+            '...ggkgggkgg....',
+            '...ggggkgggg....',
+            '..w.ggwwwgg.w...',
+            '....ggggggg.....',
+            '...ggggggggg....',
+            '..ggggggggggg...',
+            '..gggggggggggg..',
+            '.gggggggggggggg.',
+            '..ddddggggdddd..',
+            '...dd..gg..dd...',
+            '................',
+            '................',
+            '................'
+          ],
+          palette: { g: '#8e9ba6', d: '#5f6d78', k: '#161c22', w: '#eef4f7' }
+        },
+        SNOOPY: {
+          grid: [
+            '.....wwwwww.....',
+            '...wwwwwwwwww...',
+            '..wwwwwwwkkwww..',
+            '..wwkwwwwkkkww..',
+            '.kwwwwwwwkkkww..',
+            '..wwwwwwwkkwww..',
+            '....wwwwwwww....',
+            '......rrrr......',
+            '....wwwwwwww....',
+            '...rrrrrrrrrr...',
+            '..rrrrrrrrrrrr..',
+            '..rrrrrrrrrrrr..',
+            '..rrrrrrrrrrrr..',
+            '..rrrrrrrrrrrr..',
+            '................',
+            '................'
+          ],
+          palette: { w: '#ffffff', k: '#181a1f', r: '#d93232' }
+        },
+        SAFDARJUNG: {
+          grid: [
+            '.......y........',
+            '......www.......',
+            '.....wwwww......',
+            '....wwwwwww.....',
+            '....wwwwwww.....',
+            '..s.sssssss.s...',
+            '..sssssssssss...',
+            '.sssdsssssdsss..',
+            '.sssddsssddsss..',
+            '.sssddsssddsss..',
+            '.sssdsssssdsss..',
+            '.sssssssssssss..',
+            'gggggggggggggggg',
+            'gggggggggggggggg',
+            '................',
+            '................'
+          ],
+          palette: { y: '#ffd43b', w: '#f5efe6', s: '#d48259', d: '#6e371f', g: '#538d4e' }
+        },
+        MUSEUM: {
+          grid: [
+            '.......ss.......',
+            '.....ssssss.....',
+            '...ssssssssss...',
+            '..ssssssssssss..',
+            '.gggggggggggggg.',
+            '..ss..ss..ss.s..',
+            '..ss..ss..ss.s..',
+            '..ss..ss..ss.s..',
+            '..ss..ss..ss.s..',
+            '..ss..ss..ss.s..',
+            '..ss..ss..ss.s..',
+            '.gggggggggggggg.',
+            'ssssssssssssssss',
+            'gggggggggggggggg',
+            '................',
+            '................'
+          ],
+          palette: { s: '#d7dadc', g: '#818384' }
+        },
+        OCEAN: {
+          grid: [
+            '................',
+            '................',
+            '....wwww........',
+            '..wwccccww......',
+            '.wcccbbbccw.....',
+            '.wccbbbbbccw....',
+            '..wbbbbbbbcww...',
+            '....bbbbbbcccw..',
+            '.wwbbbbbbbbbbbw.',
+            'wccbbbbddddbbbbw',
+            'bbbbddddddddbbbb',
+            'bddddddddddddddb',
+            'dddddddddddddddd',
+            'dddddddddddddddd',
+            '................',
+            '................'
+          ],
+          palette: { w: '#e8f9ff', c: '#63d2ff', b: '#1f88c9', d: '#104c7a' }
+        }
+      };
+
+      function drawWordArt(word) {
+        const canvas = document.getElementById('wordArtCanvas');
+        const sprite = WORD_SPRITES[word] || WORD_SPRITES.LIME;
+        renderPixelSprite(canvas, sprite.grid, sprite.palette);
       }
 
       /* ===== CONFETTI ENGINE ===== */
@@ -762,47 +1532,20 @@
         confettiAnimId = requestAnimationFrame(step);
       }
 
-      /* ===== DOM BUILDING ===== */
+      /* ===== DOM REFS ===== */
       const boardEl = document.getElementById('board');
       const keyboardEl = document.getElementById('keyboard');
       const toastWrap = document.getElementById('toastWrap');
+      const tabDaily = document.getElementById('tabDaily');
+      const tabUnlimited = document.getElementById('tabUnlimited');
+      const modeStatusText = document.getElementById('modeStatusText');
+      const modeQuickBtn = document.getElementById('modeQuickBtn');
       const finaleOverlay = document.getElementById('finaleOverlay');
       const finaleWordPill = document.getElementById('finaleWordPill');
       const finaleStatus = document.getElementById('finaleStatus');
-
-      function buildBoard() {
-        boardEl.innerHTML = '';
-        for (let r = 0; r < MAX_ROWS; r++) {
-          const rowEl = document.createElement('div');
-          rowEl.className = 'row';
-          rowEl.id = `row-${r}`;
-          for (let c = 0; c < WORD_LEN; c++) {
-            const tile = document.createElement('div');
-            tile.className = 'tile';
-            tile.id = `tile-${r}-${c}`;
-            rowEl.appendChild(tile);
-          }
-          boardEl.appendChild(rowEl);
-        }
-      }
-
-      function buildKeyboard() {
-        keyboardEl.innerHTML = '';
-        KEY_ROWS.forEach((keys) => {
-          const rowEl = document.createElement('div');
-          rowEl.className = 'kb-row';
-          keys.forEach((k) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'key' + (k === 'ENTER' || k === '⌫' ? ' wide' : '');
-            btn.textContent = k;
-            btn.dataset.key = k;
-            btn.addEventListener('click', () => handleInput(k));
-            rowEl.appendChild(btn);
-          });
-          keyboardEl.appendChild(rowEl);
-        });
-      }
+      const finaleMetaRow = document.getElementById('finaleMetaRow');
+      const finaleActions = document.getElementById('finaleActions');
+      const nextUnlimitedBtn = document.getElementById('nextUnlimitedBtn');
 
       function showToast(msg, isHint = false, duration = 2200) {
         const el = document.createElement('div');
@@ -816,21 +1559,92 @@
         }, duration);
       }
 
-      /* ===== WORDLE EVALUATION LOGIC (EXACT DUPLICATE HANDLING) ===== */
+      /* ===== BOARD & KEYBOARD RENDERING ===== */
+      function renderActiveModeUI() {
+        const b = activeBoard();
+        const len = b.secret.length;
+
+        tabDaily.classList.toggle('active', state.mode === 'daily');
+        tabDaily.setAttribute('aria-selected', String(state.mode === 'daily'));
+        tabUnlimited.classList.toggle('active', state.mode === 'unlimited');
+        tabUnlimited.setAttribute('aria-selected', String(state.mode === 'unlimited'));
+
+        if (state.mode === 'daily') {
+          modeStatusText.textContent = `DAY #${state.dayNumber}`;
+          if (b.gameOver) {
+            modeQuickBtn.textContent = 'VIEW RESULT';
+            modeQuickBtn.style.display = 'inline-block';
+          } else {
+            modeQuickBtn.style.display = 'none';
+          }
+        } else {
+          modeStatusText.textContent = `SOLVED: ${state.unlimitedSolved}`;
+          modeQuickBtn.textContent = '↻ NEW WORD';
+          modeQuickBtn.style.display = 'inline-block';
+        }
+
+        // Build grid
+        boardEl.innerHTML = '';
+        boardEl.style.setProperty('--word-len', String(len));
+        boardEl.style.maxWidth = len <= 4 ? '280px' : len === 5 ? '340px' : len === 6 ? '390px' : len === 7 ? '430px' : '490px';
+        const tileFont = len >= 9 ? 'clamp(14px, 3.6vw, 22px)' : len === 8 ? 'clamp(16px, 4.2vw, 25px)' : '';
+
+        for (let r = 0; r < MAX_ROWS; r++) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'row';
+          rowEl.id = `row-${r}`;
+          if (len >= 9) rowEl.style.gap = '4px';
+          for (let c = 0; c < len; c++) {
+            const tile = document.createElement('div');
+            tile.className = 'tile';
+            tile.id = `tile-${r}-${c}`;
+            if (tileFont) tile.style.fontSize = tileFont;
+            const ch = b.grid[r][c];
+            if (ch) {
+              tile.textContent = ch;
+              tile.classList.add('filled');
+            }
+            if (b.evaluations[r] && b.evaluations[r][c]) {
+              tile.classList.add(b.evaluations[r][c]);
+            }
+            rowEl.appendChild(tile);
+          }
+          boardEl.appendChild(rowEl);
+        }
+
+        // Build keyboard & restore colors
+        keyboardEl.innerHTML = '';
+        KEY_ROWS.forEach((keys) => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'kb-row';
+          keys.forEach((k) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'key' + (k === 'ENTER' || k === '⌫' ? ' wide' : '');
+            if (b.keyStates[k]) btn.classList.add(b.keyStates[k]);
+            btn.textContent = k;
+            btn.dataset.key = k;
+            btn.addEventListener('click', () => handleInput(k));
+            rowEl.appendChild(btn);
+          });
+          keyboardEl.appendChild(rowEl);
+        });
+      }
+
+      /* ===== WORDLE EVALUATION ===== */
       function evaluateGuess(guess, target) {
-        const result = Array(WORD_LEN).fill('absent');
+        const len = target.length;
+        const result = Array(len).fill('absent');
         const counts = {};
         for (const ch of target) counts[ch] = (counts[ch] || 0) + 1;
 
-        // Pass 1: exact matches
-        for (let i = 0; i < WORD_LEN; i++) {
+        for (let i = 0; i < len; i++) {
           if (guess[i] === target[i]) {
             result[i] = 'correct';
             counts[guess[i]]--;
           }
         }
-        // Pass 2: present in wrong position
-        for (let i = 0; i < WORD_LEN; i++) {
+        for (let i = 0; i < len; i++) {
           if (result[i] === 'correct') continue;
           const ch = guess[i];
           if (counts[ch] > 0) {
@@ -842,13 +1656,13 @@
       }
 
       const PRIORITY = { absent: 1, present: 2, correct: 3 };
-      function updateKeyboardColors(guess, evalRow) {
-        for (let i = 0; i < WORD_LEN; i++) {
+      function updateKeyboardColors(b, guess, evalRow) {
+        for (let i = 0; i < guess.length; i++) {
           const ch = guess[i];
           const nextState = evalRow[i];
-          const prev = state.keyStates[ch];
+          const prev = b.keyStates[ch];
           if (!prev || PRIORITY[nextState] > PRIORITY[prev]) {
-            state.keyStates[ch] = nextState;
+            b.keyStates[ch] = nextState;
             const btn = keyboardEl.querySelector(`button[data-key="${ch}"]`);
             if (btn) {
               btn.classList.remove('absent', 'present', 'correct');
@@ -860,13 +1674,14 @@
 
       /* ===== INPUT & SUBMIT ===== */
       function handleInput(key) {
-        if (state.gameOver || state.isAnimating) return;
+        const b = activeBoard();
+        if (b.gameOver || state.isAnimating) return;
 
         if (key === '⌫' || key === 'BACKSPACE') {
-          if (state.col > 0) {
-            state.col--;
-            state.grid[state.row][state.col] = '';
-            const tile = document.getElementById(`tile-${state.row}-${state.col}`);
+          if (b.col > 0) {
+            b.col--;
+            b.grid[b.row][b.col] = '';
+            const tile = document.getElementById(`tile-${b.row}-${b.col}`);
             tile.textContent = '';
             tile.classList.remove('filled');
             Sound.del();
@@ -879,36 +1694,41 @@
           return;
         }
 
-        if (/^[A-Z]$/.test(key) && state.col < WORD_LEN) {
-          state.grid[state.row][state.col] = key;
-          const tile = document.getElementById(`tile-${state.row}-${state.col}`);
+        if (/^[A-Z]$/.test(key) && b.col < b.secret.length) {
+          b.grid[b.row][b.col] = key;
+          const tile = document.getElementById(`tile-${b.row}-${b.col}`);
           tile.textContent = key;
           tile.classList.add('filled');
-          state.col++;
+          b.col++;
           Sound.tap();
         }
       }
 
       function submitRow() {
-        if (state.col < WORD_LEN) {
-          const rowEl = document.getElementById(`row-${state.row}`);
+        const b = activeBoard();
+        const len = b.secret.length;
+        if (b.col < len) {
+          const rowEl = document.getElementById(`row-${b.row}`);
           rowEl.classList.remove('shake');
           void rowEl.offsetWidth;
           rowEl.classList.add('shake');
           Sound.invalid();
-          showToast('Need all 7 letters!');
+          showToast(`Need all ${len} letters!`);
           return;
         }
 
-        const guess = state.grid[state.row].join('');
-        const evalRow = evaluateGuess(guess, SECRET);
-        state.evaluations.push(evalRow);
+        const guess = b.grid[b.row].join('');
+        const evalRow = evaluateGuess(guess, b.secret);
+        b.evaluations.push(evalRow);
         state.isAnimating = true;
 
-        const currentRow = state.row;
-        for (let c = 0; c < WORD_LEN; c++) {
+        const currentRow = b.row;
+        const modeAtSubmit = state.mode;
+
+        for (let c = 0; c < len; c++) {
           setTimeout(() => {
             const tile = document.getElementById(`tile-${currentRow}-${c}`);
+            if (!tile) return;
             tile.classList.add('flip');
             Sound.flip(c);
             setTimeout(() => {
@@ -917,105 +1737,220 @@
           }, c * 150);
         }
 
-        const totalFlipMs = WORD_LEN * 150 + 380;
+        const totalFlipMs = len * 150 + 380;
         setTimeout(() => {
-          updateKeyboardColors(guess, evalRow);
-          const won = guess === SECRET;
+          updateKeyboardColors(b, guess, evalRow);
+          const won = guess === b.secret;
+          state.isAnimating = false;
 
           if (won) {
-            state.gameOver = true;
-            for (let c = 0; c < WORD_LEN; c++) {
+            b.gameOver = true;
+            b.won = true;
+            if (modeAtSubmit === 'daily') {
+              persistDailyProgress(true, true);
+            } else {
+              state.unlimitedSolved++;
+              persistUnlimitedCount();
+              modeStatusText.textContent = `SOLVED: ${state.unlimitedSolved}`;
+            }
+            for (let c = 0; c < len; c++) {
               setTimeout(() => {
                 const tile = document.getElementById(`tile-${currentRow}-${c}`);
-                tile.classList.add('win-bounce');
+                if (tile) tile.classList.add('win-bounce');
               }, c * 75);
             }
             Sound.win();
-            setTimeout(() => showFinale(true, currentRow + 1), 850);
+            setTimeout(() => {
+              if (state.mode === modeAtSubmit) {
+                renderActiveModeUI();
+                showFinale(true, currentRow + 1);
+              }
+            }, 850);
           } else if (currentRow + 1 >= MAX_ROWS) {
-            state.gameOver = true;
+            b.gameOver = true;
+            b.won = false;
+            if (modeAtSubmit === 'daily') {
+              persistDailyProgress(true, false);
+            }
             Sound.win();
-            setTimeout(() => showFinale(false, MAX_ROWS), 650);
+            setTimeout(() => {
+              if (state.mode === modeAtSubmit) {
+                renderActiveModeUI();
+                showFinale(false, MAX_ROWS);
+              }
+            }, 650);
           } else {
-            state.row++;
-            state.col = 0;
-            state.isAnimating = false;
+            b.row++;
+            b.col = 0;
+            if (modeAtSubmit === 'daily') {
+              persistDailyProgress(false, false);
+            }
           }
         }, totalFlipMs);
       }
 
-      /* ===== FINALE "I LIME YOU MOST" SCREEN ===== */
-      function showFinale(won, tries) {
-        drawManateeWithLime();
+      /* ===== PERSISTENCE & COUNTDOWN ===== */
+      function persistUnlimitedCount() {
+        const store = loadStorage();
+        saveStorage({ ...store, unlimitedSolved: state.unlimitedSolved });
+      }
+
+      function persistDailyProgress(finished, won) {
+        const b = state.boards.daily;
+        const store = loadStorage();
+        const guesses = b.evaluations.map((_, idx) => b.grid[idx].join(''));
+        let streak = Number(store.streak) || 0;
+        let lastWinDate = store.lastWinDate || '';
+
+        if (finished && won && lastWinDate !== state.dateKey) {
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yKey = getLocalDateKey(yesterday);
+          streak = lastWinDate === yKey ? streak + 1 : 1;
+          lastWinDate = state.dateKey;
+        } else if (finished && !won) {
+          streak = 0;
+        }
+
+        state.streak = streak;
+        saveStorage({
+          ...store,
+          streak,
+          lastWinDate,
+          dailyDate: state.dateKey,
+          dailySecret: b.secret,
+          guesses,
+          gameOver: finished,
+          won
+        });
+      }
+
+      function restoreSavedState() {
+        const store = loadStorage();
+        state.streak = Number(store.streak) || 0;
+        state.unlimitedSolved = Number(store.unlimitedSolved) || 0;
+
+        const b = state.boards.daily;
+        const len = b.secret.length;
+        if (
+          store.dailyDate !== state.dateKey ||
+          store.dailySecret !== b.secret ||
+          !Array.isArray(store.guesses) ||
+          store.guesses.length === 0
+        ) {
+          return;
+        }
+
+        store.guesses.slice(0, MAX_ROWS).forEach((guess, r) => {
+          if (typeof guess !== 'string' || guess.length !== len) return;
+          const evalRow = evaluateGuess(guess, b.secret);
+          b.evaluations.push(evalRow);
+          for (let c = 0; c < len; c++) {
+            b.grid[r][c] = guess[c];
+          }
+          for (let c = 0; c < len; c++) {
+            const ch = guess[c];
+            const st = evalRow[c];
+            const prev = b.keyStates[ch];
+            if (!prev || PRIORITY[st] > PRIORITY[prev]) {
+              b.keyStates[ch] = st;
+            }
+          }
+        });
+
+        b.row = b.evaluations.length;
+        b.col = 0;
+
+        if (store.gameOver) {
+          b.gameOver = true;
+          b.won = Boolean(store.won);
+        }
+      }
+
+      function startCountdown() {
+        if (state.countdownTimer) clearInterval(state.countdownTimer);
+        const el = document.getElementById('countdownVal');
+        function tick() {
+          const now = new Date();
+          const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+          const diff = Math.max(0, Math.floor((nextMidnight - now) / 1000));
+          const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+          const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+          const s = String(diff % 60).padStart(2, '0');
+          el.textContent = `${h}:${m}:${s}`;
+        }
+        tick();
+        state.countdownTimer = setInterval(tick, 1000);
+      }
+
+      /* ===== FINALE OVERLAY ===== */
+      function showFinale(won, tries, withConfetti = true) {
+        const b = activeBoard();
+        drawWordArt(b.secret);
 
         finaleWordPill.innerHTML = '';
-        for (const ch of SECRET) {
+        for (const ch of b.secret) {
           const m = document.createElement('div');
           m.className = 'mini-tile';
           m.textContent = ch;
           finaleWordPill.appendChild(m);
         }
 
-        if (won) {
-          finaleStatus.textContent = `SOLVED IN ${tries} / ${MAX_ROWS} TRIES`;
+        if (state.mode === 'daily') {
+          finaleStatus.textContent = won
+            ? `DAY #${state.dayNumber} · SOLVED IN ${tries} / ${MAX_ROWS} TRIES`
+            : `DAY #${state.dayNumber} · THE WORD WAS ${b.secret}`;
+          finaleMetaRow.style.display = 'flex';
+          finaleActions.style.display = 'none';
+          startCountdown();
         } else {
-          finaleStatus.textContent = `THE WORD WAS ${SECRET}`;
+          finaleStatus.textContent = won
+            ? `UNLIMITED · SOLVED IN ${tries} / ${MAX_ROWS} TRIES`
+            : `UNLIMITED · THE WORD WAS ${b.secret}`;
+          finaleMetaRow.style.display = 'none';
+          finaleActions.style.display = 'flex';
         }
 
         finaleOverlay.classList.add('visible');
-        launchConfetti();
+        if (withConfetti) launchConfetti();
       }
 
-      function buildShareText() {
-        const won = state.evaluations.some((row) => row.every((s) => s === 'correct'));
-        const scoreStr = won ? `${state.evaluations.length}/${MAX_ROWS}` : `X/${MAX_ROWS}`;
-        const gridStr = state.evaluations
-          .map((row) => row.map((s) => (s === 'correct' ? '🟩' : s === 'present' ? '🟨' : '⬛')).join(''))
-          .join('\n');
-        return `Wordle ${scoreStr}\n${gridStr}\nI LIME YOU MOST 🍋`;
-      }
-
-      function copyShareText() {
-        const text = buildShareText();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast('Copied result to clipboard! 💚'))
-            .catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copied result to clipboard! 💚');
-        } catch (e) {
-          showToast('Screenshot to share! 💚');
-        }
-        document.body.removeChild(ta);
-      }
-
-      function resetGame() {
-        state.row = 0;
-        state.col = 0;
-        state.grid = Array.from({ length: MAX_ROWS }, () => Array(WORD_LEN).fill(''));
-        state.evaluations = [];
-        state.keyStates = {};
-        state.gameOver = false;
-        state.isAnimating = false;
-        state.hintIndex = 0;
-
+      function closeFinale() {
         finaleOverlay.classList.remove('visible');
-        buildBoard();
-        buildKeyboard();
+        if (state.countdownTimer) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+        }
+      }
+
+      function switchMode(newMode) {
+        if (state.isAnimating) return;
+        closeFinale();
+        state.mode = newMode;
+        renderActiveModeUI();
         Sound.tap();
+      }
+
+      function startNewUnlimitedWord() {
+        const current = state.boards.unlimited.secret;
+        let nextEntry = DAILY_WORDS[0];
+        let nextWord = cleanWord(nextEntry.word);
+        if (DAILY_WORDS.length > 1) {
+          do {
+            nextEntry = DAILY_WORDS[Math.floor(Math.random() * DAILY_WORDS.length)];
+            nextWord = cleanWord(nextEntry.word);
+          } while (nextWord === current);
+        }
+        state.boards.unlimited = {
+          secret: nextWord,
+          hints: buildHintsFor(nextEntry),
+          ...makeEmptyBoard(nextWord.length)
+        };
+        closeFinale();
+        state.mode = 'unlimited';
+        renderActiveModeUI();
+        Sound.tap();
+        showToast('New Unlimited word ready!', true, 1600);
       }
 
       /* ===== LISTENERS ===== */
@@ -1028,27 +1963,39 @@
         }
       });
 
+      tabDaily.addEventListener('click', () => switchMode('daily'));
+      tabUnlimited.addEventListener('click', () => switchMode('unlimited'));
+
+      modeQuickBtn.addEventListener('click', () => {
+        if (state.mode === 'daily') {
+          const b = state.boards.daily;
+          if (b.gameOver) showFinale(b.won, b.evaluations.length, false);
+        } else {
+          startNewUnlimitedWord();
+        }
+      });
+
       document.getElementById('hintBtn').addEventListener('click', () => {
-        const hint = HINTS[Math.min(state.hintIndex, HINTS.length - 1)];
-        state.hintIndex++;
+        const b = activeBoard();
+        const hint = b.hints[Math.min(b.hintIndex, b.hints.length - 1)];
+        b.hintIndex++;
         Sound.tap();
         showToast(hint, true, 3600);
       });
 
-      document.getElementById('muteBtn').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        document.getElementById('muteIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
-        if (state.soundEnabled) Sound.tap();
-      });
+      document.getElementById('finaleCloseBtn').addEventListener('click', closeFinale);
+      nextUnlimitedBtn.addEventListener('click', startNewUnlimitedWord);
 
-      document.getElementById('shareBtn').addEventListener('click', copyShareText);
-      document.getElementById('playAgainBtn').addEventListener('click', resetGame);
       window.addEventListener('resize', resizeConfetti);
 
       window.onload = () => {
+        renderPixelSprite(document.getElementById('lilyLogo'), LOGO_LILY_ORCHID.grid, LOGO_LILY_ORCHID.palette);
         resizeConfetti();
-        buildBoard();
-        buildKeyboard();
+        restoreSavedState();
+        renderActiveModeUI();
+        if (state.boards.daily.gameOver) {
+          setTimeout(() => showFinale(state.boards.daily.won, state.boards.daily.evaluations.length, false), 250);
+        }
       };
     })();
   </script>
